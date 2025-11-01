@@ -1,0 +1,30 @@
+﻿@model MvcStudent.Models.Student
+
+<h2>Edit Student</h2>
+
+<form action="@Url.Action("Edit","Student")" method="post">
+    
+    <input type="hidden" name="Id" value="@Model.Id" />
+
+    <div>
+        <label>Name:</label>
+        <input type="text" name="Name" value="@Model.Name" />
+    </div>
+
+    <div>
+        <label>Major:</label>
+        <input type="text" name="Major" value="@Model.Major" />
+    </div>
+
+    <h4>Grades</h4>
+    @for (int i = 0; i < Model.Grades.Count; i++)
+    {
+<div>
+    <label>Course @(i+1):</label>
+    <input type="text" name="Grades[@i].Course" value="@Model.Grades[i].Course" />
+    <label>Score @(i+1):</label>
+    <input type="number" step="0.01" name="Grades[@i].Score" value="@Model.Grades[i].Score" />
+</div>}
+
+    <button type="submit">Save</button>
+</form>

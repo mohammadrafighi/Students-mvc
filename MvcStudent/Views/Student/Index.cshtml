@@ -1,0 +1,38 @@
+﻿
+@model IEnumerable<MvcStudent.Models.Student>
+
+<h2>لیست دانشجویان</h2>
+
+<table border="1" cellpadding="6">
+    <thead>
+        <tr><th>Id</th><th>Name</th><th>Major</th><th>Average</th><th>Grades</th><th>Actions</th></tr>
+    </thead>
+    <tbody>
+        @foreach (var s in Model)
+        {
+<tr>
+    <td>@s.Id</td>
+    <td>@s.Name</td>
+    <td>@s.Major</td>
+    <td>@(s.Average())</td>
+    <td>
+        @foreach (var g in s.Grades)
+        {
+<div>@g.Course : @g.Score</div>}
+    </td>
+    <td>
+        <a href="@Url.Action("Edit","Student", new { id = s.Id })">Edit</a>
+
+        <form action="@Url.Action("Deleting", "Student")" method="post" style="display:inline;">
+           
+            <input type="hidden" name="id" value="@s.Id" />
+            <button type="submit">Delete</button>
+        </form>
+        
+    </td>
+</tr>
+}
+    </tbody>
+</table>
+
+<p><a href="@Url.Action("Create","Student")">Create New Student</a></p>
